@@ -54,24 +54,24 @@ export function MonthlyReport() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-lg shadow-sm border border-slate-200">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
-            <FileText className="w-5 h-5" />
+    <div className="space-y-6 max-w-full">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-sm border border-slate-200/60">
+        <div className="flex items-center gap-4">
+          <div className="p-3 bg-gradient-to-br from-blue-100 to-indigo-50 text-blue-600 rounded-xl shadow-sm border border-blue-50">
+            <FileText className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-800">Laporan Bulanan</h2>
-            <p className="text-sm text-slate-500">Rekapitulasi transaksi berdasarkan bulan</p>
+            <h2 className="text-xl font-black text-slate-800 tracking-tight">Laporan Bulanan</h2>
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-widest mt-0.5">Rekapitulasi Transaksi</p>
           </div>
         </div>
         
-        <div className="flex items-center gap-2">
-          <label className="text-sm font-bold text-slate-600 uppercase">Pilih Bulan:</label>
+        <div className="flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-100 w-full sm:w-auto">
+          <label className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest pl-2">Filter:</label>
           <select 
             value={selectedMonth} 
             onChange={(e) => setSelectedMonth(e.target.value)}
-            className="w-40 px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+            className="w-full sm:w-44 px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 shadow-sm"
           >
             <option value="">Semua Bulan</option>
             {uniqueMonths.map(m => {
@@ -84,21 +84,21 @@ export function MonthlyReport() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200 border-l-4 border-l-orange-400">
-          <p className="text-sm font-medium text-slate-500 mb-1">Total Masuk (KG)</p>
-          <p className="text-2xl font-bold text-slate-900">{totalOrderQty}</p>
+        <div className="bg-white/80 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-slate-200/60 border-b-4 border-b-orange-400 flex flex-col justify-between">
+          <p className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-2">Total Masuk (KG)</p>
+          <p className="text-3xl font-black text-slate-900 tracking-tight">{totalOrderQty}</p>
         </div>
-        <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200 border-l-4 border-l-orange-500">
-          <p className="text-sm font-medium text-slate-500 mb-1">Total Pengeluaran</p>
-          <p className="text-2xl font-bold text-orange-600">Rp {totalOrderRp.toLocaleString('id-ID')}</p>
+        <div className="bg-gradient-to-br from-orange-50 to-amber-50 p-6 rounded-2xl shadow-sm border border-orange-100 border-b-4 border-b-orange-500 flex flex-col justify-between">
+          <p className="text-[10px] font-extrabold text-orange-600 uppercase tracking-widest mb-2">Total Pengeluaran</p>
+          <p className="text-xl md:text-2xl font-black text-orange-700 tracking-tight leading-none break-words">Rp {totalOrderRp.toLocaleString('id-ID')}</p>
         </div>
-        <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200 border-l-4 border-l-indigo-400">
-          <p className="text-sm font-medium text-slate-500 mb-1">Total Keluar (KG)</p>
-          <p className="text-2xl font-bold text-slate-900">{totalJualQty}</p>
+        <div className="bg-white/80 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-slate-200/60 border-b-4 border-b-indigo-400 flex flex-col justify-between">
+          <p className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-2">Total Keluar (KG)</p>
+          <p className="text-3xl font-black text-slate-900 tracking-tight">{totalJualQty}</p>
         </div>
-        <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200 border-l-4 border-l-indigo-500">
-          <p className="text-sm font-medium text-slate-500 mb-1">Total Pendapatan</p>
-          <p className="text-2xl font-bold text-emerald-600">Rp {totalJualRp.toLocaleString('id-ID')}</p>
+        <div className="bg-gradient-to-br from-indigo-50 to-blue-50 p-6 rounded-2xl shadow-sm border border-indigo-100 border-b-4 border-b-indigo-500 flex flex-col justify-between">
+          <p className="text-[10px] font-extrabold text-indigo-600 uppercase tracking-widest mb-2">Total Pendapatan</p>
+          <p className="text-xl md:text-2xl font-black text-indigo-700 tracking-tight leading-none break-words">Rp {totalJualRp.toLocaleString('id-ID')}</p>
         </div>
       </div>
 

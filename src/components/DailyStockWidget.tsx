@@ -74,39 +74,39 @@ export function DailyStockWidget() {
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-4">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
-            <ArrowDownRight className="w-5 h-5" />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white/80 backdrop-blur-md p-5 rounded-2xl border border-slate-200/60 shadow-sm flex items-center gap-4 transition-all duration-300 hover:shadow-md hover:border-orange-200">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-100 to-amber-50 flex items-center justify-center text-orange-600 shadow-sm border border-orange-100">
+            <ArrowDownRight className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Masuk Hari Ini</p>
-            <p className="text-xl font-bold text-slate-900">
-              {loading ? '...' : formatNum(stock.masuk)} <span className="text-sm font-normal text-slate-500">kg</span>
+            <p className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-0.5">Masuk Hari Ini</p>
+            <p className="text-2xl font-black text-slate-900 tracking-tight">
+              {loading ? '...' : formatNum(stock.masuk)} <span className="text-sm font-semibold text-slate-500">kg</span>
             </p>
           </div>
         </div>
         
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600">
-            <ArrowUpRight className="w-5 h-5" />
+        <div className="bg-white/80 backdrop-blur-md p-5 rounded-2xl border border-slate-200/60 shadow-sm flex items-center gap-4 transition-all duration-300 hover:shadow-md hover:border-indigo-200">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-100 to-blue-50 flex items-center justify-center text-indigo-600 shadow-sm border border-indigo-100">
+            <ArrowUpRight className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Keluar Hari Ini</p>
-            <p className="text-xl font-bold text-slate-900">
-              {loading ? '...' : formatNum(stock.keluar)} <span className="text-sm font-normal text-slate-500">kg</span>
+            <p className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-0.5">Keluar Hari Ini</p>
+            <p className="text-2xl font-black text-slate-900 tracking-tight">
+              {loading ? '...' : formatNum(stock.keluar)} <span className="text-sm font-semibold text-slate-500">kg</span>
             </p>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
-            <Package className="w-5 h-5" />
+        <div className="bg-white/80 backdrop-blur-md p-5 rounded-2xl border border-slate-200/60 shadow-sm flex items-center gap-4 transition-all duration-300 hover:shadow-md hover:border-emerald-200">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-100 to-green-50 flex items-center justify-center text-emerald-600 shadow-sm border border-emerald-100">
+            <Package className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Sisa Hari Ini</p>
-            <p className="text-xl font-bold text-slate-900">
-              {loading ? '...' : formatNum(stock.sisa)} <span className="text-sm font-normal text-slate-500">kg</span>
+            <p className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-0.5">Sisa Hari Ini</p>
+            <p className="text-2xl font-black text-slate-900 tracking-tight">
+              {loading ? '...' : formatNum(stock.sisa)} <span className="text-sm font-semibold text-slate-500">kg</span>
             </p>
           </div>
         </div>

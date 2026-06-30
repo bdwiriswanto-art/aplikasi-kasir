@@ -205,25 +205,27 @@ export function InputPenjualanForm() {
 
   return (
     <>
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden flex flex-col max-w-3xl print:hidden">
-        <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-white">
-          <div className="flex items-center gap-2">
-            <ShoppingCart className="w-5 h-5 text-indigo-600" />
-            <h2 className="font-bold text-slate-800">Form Input Penjualan (Keluar)</h2>
+      <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden flex flex-col max-w-3xl print:hidden mx-auto md:mx-0 transition-all">
+        <div className="p-5 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-indigo-50/50 to-white">
+          <div className="flex items-center gap-3">
+            <div className="bg-indigo-100 p-2 rounded-xl text-indigo-600 shadow-sm border border-indigo-50">
+              <ShoppingCart className="w-5 h-5" />
+            </div>
+            <h2 className="font-extrabold tracking-tight text-slate-800">Input Penjualan <span className="text-slate-400 font-medium ml-1">Keluar</span></h2>
           </div>
-          <span className="text-xs bg-indigo-50 text-indigo-600 px-2 py-1 rounded font-semibold">Tersinkronisasi</span>
+          <span className="text-[10px] uppercase tracking-widest bg-indigo-100/50 border border-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full font-bold">Tersinkronisasi</span>
         </div>
         
-        <form onSubmit={handleSubmit} className="p-6 space-y-6 bg-white">
+        <form onSubmit={handleSubmit} className="p-5 md:p-8 space-y-6 bg-white/40">
           {message && (
-            <div className={`p-4 rounded-md flex items-center gap-3 ${message.type === 'success' ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'}`}>
+            <div className={`p-4 rounded-xl flex items-center gap-3 border shadow-sm ${message.type === 'success' ? 'bg-emerald-50 border-emerald-100 text-emerald-800' : 'bg-red-50 border-red-100 text-red-800'}`}>
               {message.type === 'success' ? <CheckCircle2 className="w-5 h-5 flex-shrink-0" /> : <AlertCircle className="w-5 h-5 flex-shrink-0" />}
-              <span className="text-sm font-medium flex-1">{message.text}</span>
+              <span className="text-sm font-semibold flex-1 leading-snug">{message.text}</span>
               {message.type === 'success' && notaData && (
                 <button 
                   type="button" 
                   onClick={handlePrint}
-                  className="ml-auto flex items-center gap-1 bg-emerald-600 text-white px-3 py-1.5 rounded text-sm font-medium hover:bg-emerald-700 transition-colors"
+                  className="ml-auto flex items-center gap-1.5 bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-sm font-bold hover:bg-emerald-700 hover:shadow-md transition-all"
                 >
                   <Printer className="w-4 h-4" />
                   Cetak Nota
@@ -232,77 +234,75 @@ export function InputPenjualanForm() {
             </div>
           )}
 
-          <div className="max-w-xs">
-            <label className="text-xs font-bold text-slate-600 mb-1 block uppercase">Tanggal</label>
+          <div className="max-w-xs bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <label className="text-[11px] font-extrabold text-slate-500 mb-1.5 block uppercase tracking-widest">Tanggal Transaksi</label>
             <input 
               type="date" 
               required
               value={tgl}
               onChange={(e) => setTgl(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white" 
+              className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all shadow-sm" 
             />
           </div>
 
-          <div className="space-y-4">
-            <div className="pb-2 border-b border-indigo-100">
-              <h3 className="text-xs font-bold text-indigo-600 uppercase tracking-wider">DATA PENJUALAN (KELUAR)</h3>
+          <div className="space-y-5 bg-white p-5 md:p-6 rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+            <div className="pb-3 border-b border-slate-100">
+              <h3 className="text-xs font-black text-indigo-600 uppercase tracking-widest">Detail Barang</h3>
             </div>
             
             <div>
-              <label className="text-xs font-bold text-slate-600 mb-1 block uppercase">Nama Barang</label>
+              <label className="text-[11px] font-bold text-slate-600 mb-1.5 block uppercase tracking-wider">Nama Barang</label>
               <select value={jualNama} onChange={(e) => setJualNama(e.target.value)} required
-                className="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:bg-white transition-all shadow-sm">
                 <option value="" disabled>Pilih Barang...</option>
                 <option value="Putih Telur Rebus">Putih Telur Rebus</option>
                 <option value="Putih Telur Mentah">Putih Telur Mentah</option>
               </select>
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="text-xs font-bold text-slate-600 mb-1 block uppercase">QTY (KG)</label>
+                <label className="text-[11px] font-bold text-slate-600 mb-1.5 block uppercase tracking-wider">QTY (KG)</label>
                 <input type="number" min="0" step="any" value={jualQty} onChange={(e) => setJualQty(e.target.valueAsNumber || e.target.value)} 
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white" />
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:bg-white transition-all shadow-sm" placeholder="0" />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-600 mb-1 block uppercase">Harga Satuan</label>
+                <label className="text-[11px] font-bold text-slate-600 mb-1.5 block uppercase tracking-wider">Harga Satuan</label>
                 <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                    <span className="text-slate-400 sm:text-sm">Rp</span>
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                    <span className="text-slate-400 font-medium sm:text-sm">Rp</span>
                   </div>
                   <input type="number" min="0" value={jualHarga} onChange={(e) => setJualHarga(e.target.valueAsNumber || e.target.value)} 
-                    className="w-full pl-9 px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white" />
+                    className="w-full pl-10 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:bg-white transition-all shadow-sm" placeholder="0" />
                 </div>
               </div>
             </div>
             
-            <div className="bg-indigo-50 p-3 rounded-md flex justify-between items-center border border-indigo-100">
-              <span className="text-sm font-medium text-indigo-800">Total Jual</span>
-              <span className="text-lg font-bold text-indigo-900">Rp {jualTotal.toLocaleString('id-ID')}</span>
+            <div className="bg-gradient-to-r from-indigo-500 to-blue-600 p-5 rounded-xl flex justify-between items-center shadow-md shadow-indigo-200">
+              <span className="text-sm font-bold text-indigo-50 uppercase tracking-widest">Total Jual</span>
+              <span className="text-2xl font-black text-white tracking-tight">Rp {jualTotal.toLocaleString('id-ID')}</span>
             </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-100">
-            <div>
-              <label className="text-xs font-bold text-slate-600 mb-1 block uppercase">Nama Pembeli</label>
-              <input 
-                type="text"
-                value={keterangan}
-                onChange={(e) => setKeterangan(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white"
-                placeholder="Nama pembeli..."
-              />
-            </div>
+          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+            <label className="text-[11px] font-bold text-slate-600 mb-1.5 block uppercase tracking-wider">Nama Pembeli (Opsional)</label>
+            <input 
+              type="text"
+              value={keterangan}
+              onChange={(e) => setKeterangan(e.target.value)}
+              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:bg-white transition-all shadow-sm"
+              placeholder="Masukkan nama pembeli..."
+            />
           </div>
 
-          <div className="pt-4 flex gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 inline-flex items-center justify-center bg-indigo-600 text-white px-5 py-2.5 rounded-md font-semibold text-sm transition-all hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 inline-flex items-center justify-center bg-indigo-600 text-white px-6 py-4 sm:py-3.5 rounded-xl font-bold text-sm transition-all hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-600/20 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Save className="w-5 h-5 mr-2" />
-              {isSubmitting ? 'Menyimpan...' : 'Submit Data Penjualan'}
+              {isSubmitting ? 'Menyimpan Data...' : 'Simpan Transaksi'}
             </button>
             <button
               type="button"
@@ -311,9 +311,9 @@ export function InputPenjualanForm() {
                 setKeterangan('');
                 setNotaData(null);
               }}
-              className="px-8 bg-slate-100 text-slate-600 py-2.5 rounded-md font-semibold text-sm transition-all hover:bg-slate-200"
+              className="w-full sm:w-auto px-8 bg-white border border-slate-200 text-slate-600 py-4 sm:py-3.5 rounded-xl font-bold text-sm transition-all hover:bg-slate-50 hover:text-slate-900 shadow-sm"
             >
-              Reset Form
+              Reset
             </button>
           </div>
         </form>
